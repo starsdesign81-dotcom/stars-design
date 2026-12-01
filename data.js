@@ -18,7 +18,7 @@ const CLIENTS = [
       ['حملات تصنع تفاعلاً', 'خط داكن بالذهبي للحملات الكبيرة (بطاقة الكنز، الأقفال، يوم الخميس) يكسر روتين منشورات المنتج ويرفع التفاعل.']
     ],
     brand: { bg: '#F28C28', fg: '#FFFFFF', ac: '#2A1A0C', logoBg: '#FFFFFF', swatches: ['#F28C28', '#FFFFFF', '#2A1A0C', '#D9A23C'] },
-    logo: true, images: 14, hero: 2, reels: 5
+    logo: true, images: 15, hero: 3, reels: 6
   },
   {
     id: 'essence', name: 'Essence of Beauty', en: 'Slazenger Active Sport', cat: 'عطور وعناية', place: 'الوكيل الرسمي في الأردن',
@@ -54,7 +54,7 @@ const CLIENTS = [
       ['لهجة قريبة', 'عناوين قصيرة بالعامية الأردنية تُقرأ في ثانية وتتحول إلى قرار غداء.']
     ],
     brand: { bg: '#0F0F0F', fg: '#FFFFFF', ac: '#FFD60A', logoBg: '#0F0F0F', swatches: ['#0F0F0F', '#FFD60A', '#C8102E', '#FFFFFF'] },
-    logo: true, images: 9, hero: 2, reels: 4
+    logo: true, images: 13, hero: 6, reels: 6
   },
   {
     id: 'ajouri', name: 'المتميزون للديكورات', en: 'Al Mutamayzoon Decor', cat: 'مطابخ وديكور وألمنيوم', place: 'عمّان — المستندة',
@@ -66,7 +66,7 @@ const CLIENTS = [
       ['عرض برقم واحد', 'تصاميم العروض تبرز رقماً كبيراً (83 ديناراً للمتر) مع قائمة مزايا قصيرة، فيصل العرض بلمحة.']
     ],
     brand: { bg: '#F3F1EE', fg: '#1F1F1F', ac: '#E8461E', logoBg: '#FFFFFF', swatches: ['#E8461E', '#3A3A3A', '#F3F1EE', '#C9A27A'] },
-    logo: true, images: 12, hero: 1, reels: 4
+    logo: true, images: 12, hero: 1, reels: 6
   },
   {
     id: 'whitegold', name: 'مطابخ الذهب الأبيض', en: 'White Gold Kitchens', cat: 'مطابخ وأجهزة', place: 'الزرقاء الجديدة — مقابل السيفوي',
@@ -78,7 +78,7 @@ const CLIENTS = [
       ['ضوء المشروع', 'صور المشاريع تُلتقط وتُعالج لتبرز الإضاءة المخفية والزجاج، وهي ما يميز مطابخ الذهب الأبيض.']
     ],
     brand: { bg: '#0E0D0B', fg: '#F1E9D6', ac: '#C9A24A', logoBg: '#2B2B2B', swatches: ['#0E0D0B', '#C9A24A', '#F1E9D6', '#7A7F86'] },
-    logo: true, images: 14, hero: 1, reels: 4
+    logo: true, images: 16, hero: 3, reels: 6
   },
   {
     id: 'nabe', name: 'نبع العز للمطابخ', en: 'Naba Al-Ezz Kitchens', cat: 'مطابخ', place: 'طبربور — أبو علندا',
@@ -90,7 +90,7 @@ const CLIENTS = [
       ['مناسبات بروح المطبخ', 'منشورات الاستقلال وكأس العالم مبنية داخل مطابخ نبع العز نفسها، فيبقى المنتج حاضراً.']
     ],
     brand: { bg: '#1D1A17', fg: '#EFE6D4', ac: '#C2A267', logoBg: '#1D1A17', swatches: ['#1D1A17', '#C2A267', '#D8CCB6', '#1F4D3A'] },
-    logo: true, images: 12, hero: 4, reels: 4
+    logo: true, images: 15, hero: 7, reels: 9
   },
   {
     id: 'uslub', name: 'الأسلوب الأفضل للمطابخ', en: "Kitchen's Best Style", cat: 'مطابخ', place: 'عمّان — الجاردنز',
