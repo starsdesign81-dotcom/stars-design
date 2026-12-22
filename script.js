@@ -172,7 +172,7 @@ if (caseView) {
 }
 
 /* ───── Inner pages: back + breadcrumb bar (client page has its own) ───── */
-if (document.body.classList.contains('inner') && !caseView) {
+if (document.body.classList.contains('inner') && !caseView && !$('.ihero')) {
   const first = $('main > section');
   const curNav = $('.hd-nav [aria-current="page"]');
   if (first && curNav) {
@@ -217,7 +217,7 @@ requestAnimationFrame(() => document.documentElement.classList.add('ready'));
 
 /* ───── Header: solid after hero (always on inner pages), hide on scroll down ───── */
 const hd = $('#hd'), mm = $('#mm'), menuBtn = $('#menuBtn'), waFloat = $('.wa-float');
-const hasHero = !!$('.hero');
+const hasHero = !!$('.hero, .ihero');
 const heroH = () => (hasHero ? innerHeight * 0.85 : 0);
 let lastY = scrollY;
 const onScroll = () => {
@@ -347,3 +347,41 @@ $$('.case-head, .sec-head, .c-sec-head, .c-pal, .c-pillars li, .plan, .mini-plan
 
 const yearEl = $('#year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ───── Interior hero: blurred ambient copy of the reel, sound, progress, scroll depth ───── */
+const ihVid = $('#ihVid');
+if (ihVid) {
+  const hero = $('#ihero'), amb = $('#ihAmb'), ctx = amb.getContext('2d'), prog = $('#ihProg'), snd = $('#ihSnd');
+  const paint = src => { try { ctx.drawImage(src, 0, 0, amb.width, amb.height); } catch (e) {} };
+  const poster = new Image();
+  poster.onload = () => { if (ihVid.readyState < 2) paint(poster); };
+  poster.src = ihVid.poster;
+  let visible = true, last = 0;
+  (function frame(t) {
+    if (visible && !ihVid.paused && ihVid.readyState >= 2 && t - last > 66) { paint(ihVid); last = t; }
+    if (ihVid.duration) prog.style.transform = `scaleX(${ihVid.currentTime / ihVid.duration})`;
+    requestAnimationFrame(frame);
+  })(0);
+  ihVid.addEventListener('loadeddata', () => paint(ihVid));
+  const tryPlay = () => { const pr = ihVid.play(); if (pr) pr.catch(() => {}); };
+  tryPlay();
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) tryPlay(); else ihVid.pause(); }, { threshold: 0.05 }).observe(hero);
+  const setSnd = on => {
+    ihVid.muted = !on;
+    snd.setAttribute('aria-pressed', on);
+    snd.classList.toggle('is-on', on);
+    $('span', snd).textContent = on ? 'كتم الصوت' : 'شغّل الصوت';
+    if (on) tryPlay();
+  };
+  snd.addEventListener('click', e => { e.stopPropagation(); setSnd(ihVid.muted); });
+  ihVid.addEventListener('click', () => setSnd(ihVid.muted));
+  if (!reduced) {
+    const depth = () => {
+      const p = Math.min(1, Math.max(0, scrollY / hero.offsetHeight));
+      hero.style.setProperty('--p', p.toFixed(4));
+      document.documentElement.classList.toggle('scrolled', scrollY > 4);
+    };
+    addEventListener('scroll', depth, { passive: true });
+    depth();
+  }
+}
