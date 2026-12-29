@@ -13,8 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Inter+Tight:wght@300;400;500&family=Marcellus&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=kayan1">
-  <script>try{const t=localStorage.getItem('sd-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="style.css?v=kayan2">
+  <script>try{const t=localStorage.getItem('sd-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}
+  (function(d){let l=new URLSearchParams(location.search).get('lang');try{if(l==='en'||l==='ar')localStorage.setItem('kd-lang',l);else l=localStorage.getItem('kd-lang')}catch(e){}if(l==='en'){d.lang='en';d.dir='ltr';d.classList.add('lang-wait');setTimeout(function(){d.classList.remove('lang-wait')},2500)}})(document.documentElement)</script>
 </head>
 <body id="top">
 
@@ -32,6 +33,7 @@
     <a href="contact.html">تواصل</a>
   </nav>
   <div class="hd-end">
+    <button class="lang-tg" id="langTg" type="button" lang="en" aria-label="English">EN</button>
     <button class="theme-tg" id="themeTg" aria-label="تبديل الوضع الليلي"><i></i><span>الوضع</span></button>
     <a class="hd-cta" href="https://wa.me/962795423238" target="_blank" rel="noopener">احجز استشارة ↖</a>
     <button class="menu-btn" id="menuBtn" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
@@ -179,6 +181,7 @@
 </div>
 
 <script src="data.js?v=kayan1"></script>
-<script src="script.js?v=kayan1"></script>
+<script src="en.js?v=1"></script>
+<script src="script.js?v=kayan2"></script>
 </body>
 </html>

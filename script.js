@@ -24,7 +24,7 @@ for (let k = 0; perClient.some(l => l[k]); k++) perClient.forEach(l => { if (l[k
 $$('#clientCount, .js-count').forEach(el => { el.textContent = CLIENTS.length; });
 
 const reelCard = (r, i, idAttr = '') => `<button class="reel" data-v="${r.src}.mp4" data-g="reels" data-i="${i}"${idAttr}>
-    <div class="m"><img class="im" src="${r.src}.jpg" alt="ريل ${r.client.name}" loading="lazy"><span class="badge">REEL</span></div>
+    <div class="m"><img class="im" src="${r.src}.jpg" alt="${L('ريل', 'Reel:')} ${r.client.name}" loading="lazy"><span class="badge">REEL</span></div>
     <figcaption><span>${r.client.name}</span><span>${r.client.cat}</span></figcaption></button>`;
 
 /* ───── Work index (home: limited, work page: all) ───── */
@@ -35,7 +35,7 @@ if (workList) {
     <span class="n">${pad2(i + 1)}<i class="bdot"></i></span>
     <span class="t">${c.name}<small>${c.en}</small></span>
     <span class="c"><b>${c.cat}</b>${c.services.join(' · ')}</span>
-    <span class="ar">↖</span></a></li>`).join('');
+    <span class="ar">${L('↖', '↗')}</span></a></li>`).join('');
 }
 
 /* ───── Reels: home row (limited) and reels page grid (all) ───── */
@@ -66,13 +66,13 @@ if (caseView) {
     const N = CLIENTS.length;
     const prev = CLIENTS[(n - 1 + N) % N];
     const next = CLIENTS[(n + 1) % N];
-    document.title = `${c.name} | كيان المستقبل للتصميم`;
+    document.title = `${c.name} | ${L('كيان المستقبل للتصميم', 'Kayan Future Design')}`;
     document.documentElement.style.setProperty('--b-bg', b.bg);
     document.documentElement.style.setProperty('--b-fg', b.fg);
     document.documentElement.style.setProperty('--b-ac', b.ac);
     $('meta[name="theme-color"]').setAttribute('content', b.bg);
 
-    const logo = (cl, k = 'logo') => cl[k] ? `<img src="${dir(cl)}/${k}.png" alt="شعار ${cl.name}">` : `<b class="mono">${cl.en}</b>`;
+    const logo = (cl, k = 'logo') => cl[k] ? `<img src="${dir(cl)}/${k}.png" alt="${L('شعار', 'Logo:')} ${cl.name}">` : `<b class="mono">${L(cl.en, cl.name)}</b>`;
     const logos = `<div class="c-logo" style="background:${b.logoBg}">${logo(c)}</div>${c.logo2 ? `<div class="c-logo" style="background:${b.logoBg}">${logo(c, 'logo2')}</div>` : ''}`;
     const reels = reelsOf(c);
     const g = `${c.id}-w`, gr = `${c.id}-r`;
@@ -81,22 +81,22 @@ if (caseView) {
     for (let i = 1; i <= (c.images || 0); i++) {
       if (i === c.hero) continue;
       tiles += `<button class="tile" data-img="${img(c, i)}" data-g="${g}">
-      <div class="m"><img class="im" src="${img(c, i)}" alt="تصميم ${pad2(i)} لـ ${c.name}" loading="lazy"><span class="zoom" aria-hidden="true">+</span></div></button>`;
+      <div class="m"><img class="im" src="${img(c, i)}" alt="${L(`تصميم ${pad2(i)} لـ ${c.name}`, `Design ${pad2(i)} for ${c.name}`)}" loading="lazy"><span class="zoom" aria-hidden="true">+</span></div></button>`;
     }
     const reelTiles = reels.map((r, i) => `<button class="reel" data-v="${r}.mp4" data-g="${gr}">
-      <div class="m"><img class="im" src="${r}.jpg" alt="ريل ${i + 1} لـ ${c.name}" loading="lazy"><span class="badge">REEL ${pad2(i + 1)}</span><span class="play" aria-hidden="true"></span></div></button>`).join('');
+      <div class="m"><img class="im" src="${r}.jpg" alt="${L(`ريل ${i + 1} لـ ${c.name}`, `Reel ${i + 1} for ${c.name}`)}" loading="lazy"><span class="badge">REEL ${pad2(i + 1)}</span><span class="play" aria-hidden="true"></span></div></button>`).join('');
 
     const strip = CLIENTS.map((cl, i) => `<a href="${clientUrl(cl)}" class="${i === n ? 'cur' : ''}" ${i === n ? 'aria-current="page"' : ''} style="--sb:${cl.brand.bg};--sf:${cl.brand.fg}">
       <span class="sw"><img src="${cover(cl)}" alt="" loading="lazy"></span><span>${cl.name}</span></a>`).join('');
 
     caseView.innerHTML = `
   <div class="cbar" id="cbar">
-    <button class="cbar-back" id="backBtn" type="button"><span aria-hidden="true">→</span> رجوع</button>
-    <nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><i>/</i><a href="work.html">الأعمال</a><i>/</i><b>${c.name}</b></nav>
+    <button class="cbar-back" id="backBtn" type="button"><span aria-hidden="true">${L('→', '←')}</span> ${L('رجوع', 'Back')}</button>
+    <nav class="crumbs" aria-label="${L('مسار الصفحة', 'Breadcrumb')}"><a href="index.html">${L('الرئيسية', 'Home')}</a><i>/</i><a href="work.html">${L('الأعمال', 'Work')}</a><i>/</i><b>${c.name}</b></nav>
     <div class="cbar-nav">
-      <a href="${clientUrl(prev)}" aria-label="العميل السابق: ${prev.name}" title="${prev.name}">→</a>
+      <a href="${clientUrl(prev)}" aria-label="${L('العميل السابق', 'Previous client')}: ${prev.name}" title="${prev.name}">${L('→', '←')}</a>
       <span><b>${pad2(n + 1)}</b> / ${pad2(N)}</span>
-      <a href="${clientUrl(next)}" aria-label="العميل التالي: ${next.name}" title="${next.name}">←</a>
+      <a href="${clientUrl(next)}" aria-label="${L('العميل التالي', 'Next client')}: ${next.name}" title="${next.name}">${L('←', '→')}</a>
     </div>
   </div>
 
@@ -109,16 +109,16 @@ if (caseView) {
       <p class="c-lede">${c.lede}</p>
       <ul class="c-tags">${c.services.map(s => `<li>${s}</li>`).join('')}</ul>
       <div class="c-jump">
-        ${c.images ? `<a href="#works"><b>${pad2(c.images)}</b> تصميم مختار</a>` : ''}
-        ${reels.length ? `<a href="#reels"><b>${pad2(reels.length)}</b> ريل</a>` : ''}
-        <a href="#identity">الهوية البصرية</a>
+        ${c.images ? `<a href="#works"><b>${pad2(c.images)}</b> ${L('تصميم مختار', 'selected designs')}</a>` : ''}
+        ${reels.length ? `<a href="#reels"><b>${pad2(reels.length)}</b> ${L('ريل', reels.length > 1 ? 'reels' : 'reel')}</a>` : ''}
+        <a href="#identity">${L('الهوية البصرية', 'Visual identity')}</a>
       </div>
     </div>
-    ${c.images ? `<button class="c-hero-img" data-img="${img(c, c.hero)}" data-g="${g}"><img src="${img(c, c.hero)}" alt="أبرز تصميم لـ ${c.name}"></button>` : ''}
+    ${c.images ? `<button class="c-hero-img" data-img="${img(c, c.hero)}" data-g="${g}"><img src="${img(c, c.hero)}" alt="${L('أبرز تصميم لـ', 'Featured design for')} ${c.name}"></button>` : ''}
   </section>
 
   <section class="c-id wrap" id="identity">
-    <div class="c-sec-head"><p class="k">الهوية البصرية</p><h2>كيف بنينا شكل ${c.name}</h2></div>
+    <div class="c-sec-head"><p class="k">${L('الهوية البصرية', 'Visual identity')}</p><h2>${L('كيف بنينا شكل', 'How we shaped')} ${c.name}</h2></div>
     <div class="c-id-body">
       <div class="c-pal">${b.swatches.map(s => `<div class="pal" style="--s:${s}"><span></span><code dir="ltr">${s}</code></div>`).join('')}</div>
       <ol class="c-pillars">${c.identity.map(([t, d], i) => `<li><span class="pn">${pad2(i + 1)}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
@@ -126,30 +126,30 @@ if (caseView) {
   </section>
 
   ${tiles ? `<section class="c-works wrap" id="works">
-    <div class="c-sec-head"><p class="k">أفضل الأعمال</p><h2>تصاميم مختارة</h2><p class="hint">اضغط على أي تصميم لتكبيره، وتنقّل بالأسهم.</p></div>
+    <div class="c-sec-head"><p class="k">${L('أفضل الأعمال', 'Best work')}</p><h2>${L('تصاميم مختارة', 'Selected designs')}</h2><p class="hint">${L('اضغط على أي تصميم لتكبيره، وتنقّل بالأسهم.', 'Click any design to enlarge it, and use the arrows to browse.')}</p></div>
     <div class="grid">${tiles}</div>
   </section>` : ''}
 
   ${reels.length ? `<section class="c-reels" id="reels">
-    <div class="c-sec-head wrap"><p class="k">فيديو</p><h2>الريلز</h2><p class="hint">${hoverable ? 'مرّر المؤشر للمعاينة، واضغط للمشاهدة بالصوت.' : 'اضغط على الريل للمشاهدة.'}</p></div>
+    <div class="c-sec-head wrap"><p class="k">${L('فيديو', 'Video')}</p><h2>${L('الريلز', 'Reels')}</h2><p class="hint">${hoverable ? L('مرّر المؤشر للمعاينة، واضغط للمشاهدة بالصوت.', 'Hover to preview, click to watch with sound.') : L('اضغط على الريل للمشاهدة.', 'Tap a reel to watch.')}</p></div>
     <div class="reel-row">${reelTiles}</div>
   </section>` : ''}
 
   <a class="c-next" href="${clientUrl(next)}" style="--nb:${next.brand.bg};--nf:${next.brand.fg};--na:${next.brand.ac}">
-    <span class="c-next-txt"><small>العميل التالي</small><b>${next.name}</b><em>${next.cat}</em></span>
+    <span class="c-next-txt"><small>${L('العميل التالي', 'Next client')}</small><b>${next.name}</b><em>${next.cat}</em></span>
     <span class="c-next-img"><img src="${cover(next)}" alt="" loading="lazy"></span>
-    <span class="ar" aria-hidden="true">←</span>
+    <span class="ar" aria-hidden="true">${L('←', '→')}</span>
   </a>
 
-  <nav class="c-strip-wrap" aria-label="كل العملاء">
-    <p class="k wrap">انتقل إلى عميل آخر</p>
+  <nav class="c-strip-wrap" aria-label="${L('كل العملاء', 'All clients')}">
+    <p class="k wrap">${L('انتقل إلى عميل آخر', 'Go to another client')}</p>
     <div class="c-strip">${strip}</div>
   </nav>`;
 
     $('#caseNav').innerHTML = `
-      <a href="${clientUrl(prev)}" class="pv"><small>→ العميل السابق</small><b>${prev.name}</b></a>
-      <a href="work.html" class="all">كل الأعمال</a>
-      <a href="${clientUrl(next)}" class="nx"><small>العميل التالي ←</small><b>${next.name}</b></a>`;
+      <a href="${clientUrl(prev)}" class="pv"><small>${L('→ العميل السابق', '← Previous client')}</small><b>${prev.name}</b></a>
+      <a href="work.html" class="all">${L('كل الأعمال', 'All work')}</a>
+      <a href="${clientUrl(next)}" class="nx"><small>${L('العميل التالي ←', 'Next client →')}</small><b>${next.name}</b></a>`;
 
     // Back: return to wherever the visitor came from on this site, otherwise to the work list
     $('#backBtn').addEventListener('click', () => {
@@ -160,8 +160,8 @@ if (caseView) {
     // Keyboard: ← next client, → previous client (RTL), unless the lightbox is open
     addEventListener('keydown', e => {
       if (!$('#lb').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
-      if (e.key === 'ArrowLeft') location.href = clientUrl(next);
-      if (e.key === 'ArrowRight') location.href = clientUrl(prev);
+      if (e.key === L('ArrowLeft', 'ArrowRight')) location.href = clientUrl(next);
+      if (e.key === L('ArrowRight', 'ArrowLeft')) location.href = clientUrl(prev);
     });
     // Keep the current client visible in the strip
     const cur = $('.c-strip .cur');
@@ -178,8 +178,8 @@ if (document.body.classList.contains('inner') && !caseView && !$('.ihero')) {
   if (first && curNav) {
     const bar = document.createElement('div');
     bar.className = 'cbar plain';
-    bar.innerHTML = `<button class="cbar-back" type="button"><span aria-hidden="true">→</span> رجوع</button>
-      <nav class="crumbs" aria-label="مسار الصفحة"><a href="index.html">الرئيسية</a><i>/</i><b>${curNav.textContent}</b></nav>`;
+    bar.innerHTML = `<button class="cbar-back" type="button"><span aria-hidden="true">${L('→', '←')}</span> ${L('رجوع', 'Back')}</button>
+      <nav class="crumbs" aria-label="${L('مسار الصفحة', 'Breadcrumb')}"><a href="index.html">${L('الرئيسية', 'Home')}</a><i>/</i><b>${curNav.textContent}</b></nav>`;
     first.before(bar);
     first.classList.add('after-bar');
     $('.cbar-back', bar).addEventListener('click', () => {
@@ -192,7 +192,7 @@ if (document.body.classList.contains('inner') && !caseView && !$('.ihero')) {
 
 /* ───── Back to top ───── */
 const toTop = document.createElement('button');
-toTop.className = 'to-top'; toTop.type = 'button'; toTop.setAttribute('aria-label', 'العودة للأعلى'); toTop.textContent = '↑';
+toTop.className = 'to-top'; toTop.type = 'button'; toTop.setAttribute('aria-label', L('العودة للأعلى', 'Back to top')); toTop.textContent = '↑';
 document.body.appendChild(toTop);
 toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }));
 addEventListener('scroll', () => toTop.classList.toggle('on', scrollY > innerHeight * 1.2), { passive: true });
@@ -200,7 +200,7 @@ addEventListener('scroll', () => toTop.classList.toggle('on', scrollY > innerHei
 /* ───── Hero marquee (home only) ───── */
 const track = $('#heroMq');
 if (track) {
-  const unit = '<span class="mq-unit"><span class="lat">للتصميم</span><span class="bar"></span>كيان المستقبل<span class="bar"></span></span>';
+  const unit = L('<span class="mq-unit"><span class="lat">للتصميم</span><span class="bar"></span>كيان المستقبل<span class="bar"></span></span>', '<span class="mq-unit">Kayan<span class="bar"></span><span class="lat">Future Design</span><span class="bar"></span></span>');
   track.innerHTML = unit.repeat(4);
   if (!reduced) {
     let x = 0, w = 0;
@@ -243,6 +243,17 @@ const setMenu = open => {
 menuBtn.addEventListener('click', () => setMenu(!mm.classList.contains('on')));
 $$('a', mm).forEach(a => a.addEventListener('click', () => setMenu(false)));
 addEventListener('keydown', e => { if (e.key === 'Escape' && mm.classList.contains('on')) setMenu(false); });
+
+/* ───── Language toggle (texts live in en.js) ───── */
+const langTg = $('#langTg');
+if (EN) { langTg.textContent = 'ع'; langTg.lang = 'ar'; langTg.setAttribute('aria-label', 'العربية'); }
+langTg.addEventListener('click', () => {
+  const to = EN ? 'ar' : 'en', u = new URL(location.href);
+  let saved = false;
+  try { localStorage.setItem('kd-lang', to); saved = true; } catch (e) {}
+  if (saved) u.searchParams.delete('lang'); else u.searchParams.set('lang', to);
+  if (u.href === location.href) location.reload(); else location.replace(u);
+});
 
 /* ───── Theme toggle ───── */
 $('#themeTg').addEventListener('click', () => {
@@ -334,8 +345,8 @@ if (lb) {
   addEventListener('keydown', e => {
     if (lb.hidden) return;
     if (e.key === 'Escape') closeLb();
-    if (e.key === 'ArrowLeft') step(1);
-    if (e.key === 'ArrowRight') step(-1);
+    if (e.key === L('ArrowLeft', 'ArrowRight')) step(1);
+    if (e.key === L('ArrowRight', 'ArrowLeft')) step(-1);
   });
 }
 
@@ -370,7 +381,7 @@ if (ihVid) {
     ihVid.muted = !on;
     snd.setAttribute('aria-pressed', on);
     snd.classList.toggle('is-on', on);
-    $('span', snd).textContent = on ? 'كتم الصوت' : 'شغّل الصوت';
+    $('span', snd).textContent = on ? L('كتم الصوت', 'Mute') : L('شغّل الصوت', 'Sound on');
     if (on) tryPlay();
   };
   snd.addEventListener('click', e => { e.stopPropagation(); setSnd(ihVid.muted); });

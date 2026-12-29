@@ -588,3 +588,21 @@ html .ipage .hd:not(.solid) { color: #f4efe6; }
   .js .ih-card, .js .ih-side, .js .ih-cue { opacity: 1; filter: none; translate: none; transition: none; }
   .ih-cue i::after { animation: none; }
 }
+
+/* ───── Language toggle and the English (left to right) version ───── */
+.lang-tg { min-width: 34px; height: 30px; padding: 0 9px; border: 1px solid currentColor; border-radius: 999px; font-family: var(--display); font-size: 12.5px; font-weight: 500; line-height: 1; transition: background .3s, color .3s, border-color .3s; }
+.lang-tg:hover { background: var(--gold); border-color: var(--gold); color: #15171c; }
+html.lang-wait body { visibility: hidden; }
+html[lang="en"] .brand small { letter-spacing: .02em; }
+html[dir="ltr"] .hero-line, html[dir="ltr"] .ih-prog i { transform-origin: 0 50%; }
+html[dir="ltr"] .hd-nav a::after { transform-origin: 100% 50%; }
+html[dir="ltr"] .hd-nav a:hover::after, html[dir="ltr"] .hd-nav a.is-cur::after { transform-origin: 0 50%; }
+html[dir="ltr"] .cbar-back:hover span { transform: translateX(-4px); }
+html[dir="ltr"] .c-next:hover .ar { transform: translateX(12px); }
+html[dir="ltr"] .ih-tag { text-align: left; }
+html[dir="ltr"] .wa-float { left: auto; right: 18px; }
+html[dir="ltr"] .to-top { left: auto; right: 23px; }
+html[dir="ltr"] .lb-x { left: auto; right: 14px; }
+@media (hover: hover) { html[dir="ltr"] .wl a:hover .t { transform: translateX(18px); } }
+@media (max-width: 760px) { html[dir="ltr"] .lb-prev { right: auto; left: 20px; } html[dir="ltr"] .lb-next { left: auto; right: 20px; } .hd-end { gap: 12px; } }
+html[lang="en"] .ih-k i { display: none; }
