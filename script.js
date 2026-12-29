@@ -66,7 +66,7 @@ if (caseView) {
     const N = CLIENTS.length;
     const prev = CLIENTS[(n - 1 + N) % N];
     const next = CLIENTS[(n + 1) % N];
-    document.title = `${c.name} | ستارز ديزاين`;
+    document.title = `${c.name} | كيان المستقبل للتصميم`;
     document.documentElement.style.setProperty('--b-bg', b.bg);
     document.documentElement.style.setProperty('--b-fg', b.fg);
     document.documentElement.style.setProperty('--b-ac', b.ac);
@@ -200,7 +200,7 @@ addEventListener('scroll', () => toTop.classList.toggle('on', scrollY > innerHei
 /* ───── Hero marquee (home only) ───── */
 const track = $('#heroMq');
 if (track) {
-  const unit = '<span class="mq-unit">ستارز ديزاين<span class="bar"></span><span class="lat">Stars Design</span><span class="bar"></span></span>';
+  const unit = '<span class="mq-unit"><span class="lat">للتصميم</span><span class="bar"></span>كيان المستقبل<span class="bar"></span></span>';
   track.innerHTML = unit.repeat(4);
   if (!reduced) {
     let x = 0, w = 0;
