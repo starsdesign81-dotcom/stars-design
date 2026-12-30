@@ -606,3 +606,117 @@ html[dir="ltr"] .lb-x { left: auto; right: 14px; }
 @media (hover: hover) { html[dir="ltr"] .wl a:hover .t { transform: translateX(18px); } }
 @media (max-width: 760px) { html[dir="ltr"] .lb-prev { right: auto; left: 20px; } html[dir="ltr"] .lb-next { left: auto; right: 20px; } .hd-end { gap: 12px; } }
 html[lang="en"] .ih-k i { display: none; }
+
+/* ───────── الجولة ثلاثية الأبعاد (الرئيسية) ───────── */
+.tour { position: relative; height: 1050vh; background: #15171c; color: #f4efe6; z-index: 0; }
+.t-stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 480px; overflow: hidden; }
+.t-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1s; }
+.on3d .t-stage canvas { opacity: 1; }
+.t-poster { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity .8s; }
+.t-poster svg { width: min(46svh, 60vw); height: auto; }
+.on3d .t-poster { opacity: 0; }
+.t-flash { position: absolute; inset: 0; opacity: 0; pointer-events: none; background: radial-gradient(circle at 50% 50%, #ffd98f, #dfa33a 70%); }
+.t-shade { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .6s;
+  background: linear-gradient(to top, rgba(14, 15, 19, .82), rgba(14, 15, 19, .3) 26%, transparent 46%), linear-gradient(to bottom, rgba(14, 15, 19, .6), transparent 18%); }
+.in-room .t-shade, .on-tv .t-shade { opacity: 1; }
+.t-cap { position: absolute; z-index: 3; inset-inline-start: var(--pad); bottom: clamp(64px, 10svh, 104px); max-width: min(520px, calc(100vw - 2 * var(--pad))); visibility: hidden; opacity: 0; will-change: transform, opacity; pointer-events: none; }
+.t-cap.on a { pointer-events: auto; }
+.t-cap h1, .t-cap h2 { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4vw, 66px); line-height: 1.3; text-wrap: balance; }
+.t-cap p:not(.t-k) { margin-top: 10px; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.8; color: rgba(244, 239, 230, .84); max-width: 40ch; }
+.t-k { font-size: 14px; color: #e9b75a; margin-bottom: 6px; }
+.t-hero { visibility: visible; opacity: 1; top: 50%; bottom: auto; translate: 0 -50%; }
+.t-hero h1 { font-size: clamp(38px, 5vw, 84px); font-weight: 400; }
+html[lang="en"] .t-hero { max-width: 44vw; }
+html[lang="en"] .t-hero h1 { font-size: clamp(34px, 3.9vw, 66px); }
+.t-word { display: block; width: clamp(150px, 13vw, 210px); height: auto; margin-bottom: clamp(20px, 4svh, 40px); }
+.t-skip { display: inline-block; margin-top: 26px; font-size: 14px; border-bottom: 1px solid rgba(244, 239, 230, .4); padding-bottom: 3px; }
+.t-skip:hover { border-color: #dfa33a; }
+.t-start { top: 50%; bottom: auto; translate: 0 -50%; max-width: min(400px, 34vw); }
+.t-start h2 { font-size: clamp(30px, 3.2vw, 54px); }
+.t-low h2 { font-size: clamp(28px, 2.8vw, 46px); }
+.t-end { inset-inline: 0; bottom: 0; max-width: none; padding: 18svh var(--pad) clamp(64px, 10svh, 100px); text-align: center; background: linear-gradient(to top, #15171c 30%, rgba(21, 23, 28, .82) 60%, transparent); }
+.t-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+.t-btn { padding: 12px 24px; border-radius: 999px; background: #dfa33a; color: #15171c; font-weight: 500; font-size: 15px; border: 1px solid #dfa33a; transition: background .3s, color .3s, border-color .3s; }
+.t-btn:hover { background: #f4efe6; border-color: #f4efe6; }
+.t-btn.ghost { background: none; color: #f4efe6; border-color: rgba(244, 239, 230, .45); }
+.t-btn.ghost:hover { background: #f4efe6; color: #15171c; }
+.t-lab { position: absolute; left: 0; top: 0; z-index: 2; opacity: 0; pointer-events: none; font-family: var(--display); font-size: clamp(11px, 1vw, 15px); padding: 3px 11px; border-radius: 999px; background: #15171c; color: #f4efe6; white-space: nowrap; }
+.t-nav { position: absolute; z-index: 4; inset-inline-end: calc(var(--pad) - 10px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; }
+.t-nav button { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-direction: row-reverse; padding: 7px 10px; font-size: 13px; color: #f4efe6; justify-content: flex-start; }
+.t-nav button::before { content: ""; width: 14px; height: 2px; background: rgba(244, 239, 230, .45); transition: width .5s var(--ease), background .3s; }
+.t-nav button.on::before { width: 34px; background: #dfa33a; }
+.t-nav span { opacity: 0; transition: opacity .3s; text-shadow: 0 0 10px #15171c, 0 0 4px #15171c; }
+.t-nav:hover span, .t-nav button:focus-visible span, .t-nav button.on span { opacity: 1; }
+.t-hint { position: absolute; z-index: 3; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 13px; color: rgba(244, 239, 230, .8); opacity: 0; transition: opacity .5s; pointer-events: none; white-space: nowrap; }
+@media (hover: hover) { .in-room .t-hint { opacity: 1; } }
+.t-note { position: absolute; z-index: 3; inset-inline-end: var(--pad); bottom: 22px; font-size: 12px; color: rgba(244, 239, 230, .7); opacity: 0; transition: opacity .5s; }
+.in-room .t-note { opacity: 1; }
+/* الهيدر فوق الجولة فاتح دائماً، بغض النظر عن وضع الصفحة */
+html:not([data-theme="dark"]) [data-tour] .hd:not(.solid) { color: #f4efe6; }
+.no3d, .still { height: 100svh; }
+.no3d .t-poster { opacity: 1; place-items: center end; padding-inline: 12vw; }
+.no3d .t-nav, .still .t-nav, .no3d canvas { display: none; }
+@media (max-width: 760px) {
+  .tour { height: 900vh; }
+  .t-hero { top: auto; bottom: 7svh; translate: none; }
+  html[lang="en"] .t-hero { max-width: none; }
+  .t-word { width: 128px; margin-bottom: 14px; }
+  .t-start { top: auto; bottom: 8svh; translate: none; max-width: calc(100vw - 2 * var(--pad)); }
+  .t-cap p:not(.t-k) { margin-top: 6px; }
+  .t-nav, .t-hint { display: none; }
+  .no3d .t-poster { place-items: start center; padding: 14svh 0 0; }
+  .t-stage::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0; height: 46%; background: linear-gradient(to top, rgba(18, 20, 25, .92) 30%, transparent); pointer-events: none; }
+}
+
+/* ───────── أعمال التصميم الداخلي مع مخطط 2D ───────── */
+.iworks { padding-block: clamp(80px, 12vh, 150px) 0; }
+.iw-idx { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(30px, 5vw, 70px); }
+.iw-idx a { font-size: 14px; padding: 7px 15px; border: 1px solid var(--line); border-radius: 999px; transition: background .3s, color .3s; }
+.iw-idx a:hover { background: var(--ink); color: var(--paper); }
+.iw { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: center; padding-bottom: clamp(70px, 12vh, 150px); scroll-margin-top: 90px; }
+.iw:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+.iw:nth-of-type(even) .iw-stage { order: 2; }
+.iw.tallp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.iw-stage { perspective: 1400px; min-width: 0; }
+.iw-tilt { position: relative; aspect-ratio: 5 / 4; max-height: 82svh; margin-inline: auto; transform-style: preserve-3d; transition: transform .5s var(--ease); background: #15171c; border-radius: 6px; overflow: hidden; box-shadow: 0 40px 70px -40px rgba(21, 23, 28, .55); }
+.iw.tallp .iw-tilt { aspect-ratio: 2 / 3; }
+.iw-ph { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; cursor: zoom-in; pointer-events: none; }
+.iw-ph.on { opacity: 1; pointer-events: auto; }
+.iw-ph img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.07); transition: transform 1.6s var(--ease); }
+.iw-ph.on img { transform: none; }
+.iw-cap { margin-top: 12px; font-size: 14px; color: var(--ink-2); text-align: center; }
+.iw-side h3 { font-family: var(--display); font-weight: 400; font-size: clamp(26px, 2.6vw, 42px); line-height: 1.35; }
+.iw-side > p { color: var(--ink-2); margin-top: 6px; max-width: 42ch; }
+.iw-plan { perspective: 1100px; margin-top: 24px; }
+.iw-sheet { background: #15171c; border-radius: 6px; padding: 18px; transform: rotateX(58deg) rotateZ(-24deg) scale(.82); transition: transform 1.5s var(--ease) .15s; box-shadow: 0 30px 50px -30px rgba(21, 23, 28, .6); }
+html[data-theme="dark"] .iw-sheet { background: #101216; }
+.iw.seen .iw-sheet { transform: none; }
+.iw-sheet svg { display: block; width: 100%; height: min(46svh, 430px); }
+.iw-sheet path { fill: none; stroke: rgba(244, 239, 230, .78); stroke-width: var(--sw); stroke-dasharray: 1.4; stroke-dashoffset: 1.4; transition: stroke-dashoffset 1.8s var(--ease-io) .5s; }
+.iw.seen .iw-sheet path { stroke-dashoffset: 0; }
+.iw-sheet .fu { fill: #20232a; }
+.iw-sheet .dk { fill: #3a3e48; }
+.iw-sheet .go { stroke: #dfa33a; }
+.iw-sheet .th { stroke: rgba(244, 239, 230, .32); }
+.iw-sheet .dr { stroke: rgba(244, 239, 230, .55); }
+.iw-sheet path.wl { fill: #f4efe6; stroke: none; }
+.iw-sheet .gp { fill: #15171c; }
+.cam { cursor: pointer; outline: none; }
+.iw-sheet .cam .cone { fill: #dfa33a; fill-opacity: 0; stroke: none; transition: fill-opacity .3s; }
+.cam.on .cone, .cam:hover .cone { fill-opacity: .34 !important; }
+.cam .hit { fill: transparent; }
+.cam .pt { fill: #15171c; stroke: #dfa33a; stroke-width: .035; transition: fill .3s; }
+.cam text { fill: #f4efe6; font: 500 .26px var(--num); text-anchor: middle; pointer-events: none; }
+.cam.on .pt, .cam:hover .pt { fill: #dfa33a; }
+.cam.on text, .cam:hover text { fill: #15171c; }
+.cam:focus-visible .pt { stroke: #fff; stroke-width: .08; }
+.iw-tip { font-size: 13.5px; }
+@media (max-width: 900px) {
+  .iw, .iw:nth-of-type(even), .iw.tallp { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-bottom: 84px; }
+  .iw:nth-of-type(even) .iw-stage { order: 0; }
+  .iw.tallp .iw-tilt { aspect-ratio: 4 / 5; }
+  .iw-idx { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .iw-idx a { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .iw-sheet { transform: none; } .iw-sheet, .iw-sheet path, .iw-ph, .iw-ph img { transition: none; } }
+@media (min-width: 761px) { html[lang="en"] .t-start { max-width: 20vw; } html[lang="en"] .t-start h2 { font-size: clamp(24px, 2.5vw, 42px); } }

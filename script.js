@@ -217,8 +217,9 @@ requestAnimationFrame(() => document.documentElement.classList.add('ready'));
 
 /* ───── Header: solid after hero (always on inner pages), hide on scroll down ───── */
 const hd = $('#hd'), mm = $('#mm'), menuBtn = $('#menuBtn'), waFloat = $('.wa-float');
-const hasHero = !!$('.hero, .ihero');
-const heroH = () => (hasHero ? innerHeight * 0.85 : 0);
+const hasHero = !!$('.tour, .ihero');
+const tourEl = $('.tour');
+const heroH = () => (tourEl ? tourEl.offsetHeight - innerHeight * 0.15 : hasHero ? innerHeight * 0.85 : 0);
 let lastY = scrollY;
 const onScroll = () => {
   const y = scrollY, h = heroH();

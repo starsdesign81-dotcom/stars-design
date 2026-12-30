@@ -7,6 +7,46 @@ const L = (ar, en) => (EN ? en : ar);
 if (EN) {
   const BRAND = 'Kayan Future Design';
   const T = {
+    // 3D tour and interior works
+    'نصمم علامتك،': 'We design your brand,',
+    'ونصمم مكانك': 'and your space',
+    'تصميم جرافيكي وتصميم داخلي. انزل، وادخل من الباب.': 'Graphic design and interior design. Scroll down and walk through the door.',
+    'تخطَّ الجولة': 'Skip the tour',
+    'المخطط': 'The plan',
+    'كل مساحة تبدأ بخط': 'Every space starts with a line',
+    'مخطط يحدد الحركة والأثاث قبل أي خطوة تنفيذ.': 'A plan that settles movement and furniture before any building starts.',
+    'المجسّم': 'The model',
+    'ومن الخط ترتفع الجدران': 'Then the walls go up',
+    'نبني المخطط نفسه بثلاثة أبعاد، فتشوف حجم المكان الحقيقي.': 'We build that same plan in 3D, so you see the true size of the place.',
+    'المجلس': 'The majlis',
+    'مجلس عربي': 'Arabic majlis',
+    'جلسة على شكل حرف U، خشب جوز، ومشربيات مضاءة من الداخل.': 'U-shaped seating, walnut, and mashrabiya lit from within.',
+    'المطبخ': 'The kitchen',
+    'مطبخ رمادي وخشب': 'Grey and wood kitchen',
+    'طاولة في الوسط، خزائن حتى السقف، وإضاءة مخفية.': 'A central table, ceiling-high cabinets, and hidden lighting.',
+    'غرفة النوم': 'The bedroom',
+    'غرفة نوم رئيسية': 'Master bedroom',
+    'ألوان ترابية، ركن للزينة، وضوء نهار يدخل من الستارة.': 'Earthy tones, a vanity corner, and daylight through the curtain.',
+    'غرفة المعيشة': 'The living room',
+    'جدار حجر وموقد': 'Stone wall and fireplace',
+    'والشاشة؟ عليها النصف الثاني من شغلنا.': 'And the screen? It shows the other half of our work.',
+    'ونصمم علامتك كمان': 'We design your brand too',
+    'شاهد أعمال التصميم': 'See the design work',
+    'شاهد التصميم الداخلي': 'See the interiors',
+    'مجلس': 'Majlis',
+    'مطبخ': 'Kitchen',
+    'غرفة نوم': 'Bedroom',
+    'معيشة': 'Living',
+    'حرّك الماوس لتشوف المجسّم خلف الصورة': 'Move the mouse to see the model behind the photo',
+    'البداية': 'Start',
+    'المعيشة': 'Living room',
+    'جولة مركّبة من مشاريع مختلفة': 'A tour composed from different projects',
+    'جولة ثلاثية الأبعاد': '3D tour',
+    'محطات الجولة': 'Tour stops',
+    '(02) من أعمالنا': '(02) Our work',
+    'من المخطط للصورة': 'From plan to picture',
+    'كل مشروع مع مخطط توزيعه. المخططات هنا للتوضيح، والمخطط التنفيذي بالقياسات يُسلَّم لصاحب المشروع.': 'Each project with its layout plan. The plans here are illustrative; the measured working plan goes to the client.',
+    '(03) ماذا نصمم': '(03) What we design',
     // header, menu, footer
     'كيان المستقبل': 'Kayan', 'للتصميم': 'Future Design', 'كيان المستقبل للتصميم': BRAND,
     'الأعمال': 'Work', 'الريلز': 'Reels', 'التصميم الداخلي': 'Interior Design', 'الباقات': 'Packages', 'كيف نعمل': 'How We Work', 'تواصل': 'Contact', 'الرئيسية': 'Home',
@@ -95,7 +135,9 @@ if (EN) {
 
   // ── page text
   const icon = document.querySelector('.brand-ic').innerHTML;
-  const hero = document.querySelector('.hero-logo svg');
+  const word = document.querySelector('.t-word');
+  if (word) { word.setAttribute('viewBox', '0 0 400 150'); word.innerHTML = '<g fill="currentColor" font-family="Alexandria, sans-serif"><text x="0" y="82" font-size="104" font-weight="600">Kayan</text><text x="4" y="136" font-size="44">Future Design</text></g>'; }
+  const hero = document.querySelector('.t-poster svg');
   if (hero) {
     hero.setAttribute('viewBox', '116 84 668 732'); hero.setAttribute('aria-label', BRAND + ' logo');
     hero.innerHTML = `<g transform="translate(260.5 90) scale(1.0588)">${icon}</g><g fill="currentColor" text-anchor="middle" font-family="Alexandria, sans-serif"><text x="450" y="693" font-size="152" font-weight="600" textLength="560" lengthAdjust="spacing">KAYAN</text><text x="450" y="776" font-size="54" font-weight="300" textLength="556" lengthAdjust="spacing">FUTURE DESIGN</text></g>`;
